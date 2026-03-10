@@ -137,18 +137,16 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "ToDo": {
+        "before_insert": "rentals.api.throw_emoji"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"rentals.tasks.all"
 # 	],
@@ -158,13 +156,16 @@ app_license = "mit"
 # 	"hourly": [
 # 		"rentals.tasks.hourly"
 # 	],
-# 	"weekly": [
-# 		"rentals.tasks.weekly"
-# 	],
+    "Cron":{
+        "30 15 * * 3": [
+            "rentals.api.send_payment_reminders"
+
+        ]
+    }
 # 	"monthly": [
 # 		"rentals.tasks.monthly"
 # 	],
-# }
+ }
 
 # Testing
 # -------
